@@ -369,27 +369,8 @@ tr:last-child td { border-bottom: none; }
    INTERACTIVE PAGING SYSTEM
 ═══════════════════════════════════════════════ */
 
-html, body { height: 100%; overflow: hidden; }
-
-.book-wrap {
-  max-width: 780px;
-  margin: 0 auto;
-  padding: 0;
-  height: calc(100vh - 56px);
-  overflow: hidden;
-  position: relative;
-}
-
-.chapter-page {
-  display: none;
-  height: 100%;
-  overflow-y: auto;
-  overflow-x: hidden;
-  padding: 0 24px 80px;
-  box-sizing: border-box;
-  -webkit-overflow-scrolling: touch;
-}
-
+/* Chapter pages: hidden by default, body handles scrolling */
+.chapter-page { display: none; }
 .chapter-page.active { display: block; }
 
 /* Progress bar */
@@ -588,8 +569,6 @@ html, body { height: 100%; overflow: hidden; }
 
 /* Mobile */
 @media (max-width: 600px) {
-  .chapter-page { padding: 0 16px 80px; }
-  .chapter-header { margin: 56px -16px 36px; }
   #nav-bar { padding: 0 10px; gap: 4px; }
   .nav-btn { padding: 5px 8px; font-size: 0.68rem; }
   #nav-label { font-size: 0.72rem; }
@@ -2213,9 +2192,9 @@ figure.diagram figcaption {
     curtain.classList.add('active');
     setTimeout(function () {
       pages[current].el.classList.remove('active');
-      pages[current].el.scrollTop = 0;
       current = idx;
       pages[current].el.classList.add('active');
+      window.scrollTo(0, 0);
       updateNav();
       curtain.classList.remove('active');
     }, 280);
